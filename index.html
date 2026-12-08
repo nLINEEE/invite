@@ -129,7 +129,6 @@ button:disabled{opacity:.6}
           <label>Children<input name="children" type="number" min="0" max="10" value="0"></label>
         </div>
         <div id="names"></div>
-        <label>Dietary needs<textarea name="dietary" rows="1" maxlength="300"></textarea></label>
       </div>
       <button>Send reply</button>
       <p class="msg" id="rsvpMsg" role="status"></p>
@@ -264,7 +263,7 @@ $('rsvp').onsubmit = async ev => {
   if (!attending) { msg.textContent = 'Please choose Yes or No.'; return; }
   btn.disabled = true; msg.textContent = 'Sending...';
   try {
-    const out = await call({ action: 'rsvp', attending, email: f.elements.email.value, name: f.elements.name.value, adults: f.elements.adults.value, children: f.elements.children.value, dietary: f.elements.dietary.value, adultNames: typedNames('adult'), childNames: typedNames('child') });
+    const out = await call({ action: 'rsvp', attending, email: f.elements.email.value, name: f.elements.name.value, adults: f.elements.adults.value, children: f.elements.children.value, adultNames: typedNames('adult'), childNames: typedNames('child') });
     msg.textContent = attending === 'yes'
       ? 'Thank you, see you there. All the details are below.'
       : "We are so sorry you can't make it. We hope to celebrate together another time soon. Thank you for letting us know.";
