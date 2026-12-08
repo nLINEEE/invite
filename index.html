@@ -113,12 +113,6 @@ button:disabled{opacity:.6}
     </div>
   </header>
 
-  <section class="card">
-    <svg class="divider" viewBox="0 0 240 40" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#sprig"/></svg>
-    <h2>The day</h2>
-    <div class="events" id="events"></div>
-  </section>
-
   <section class="card"><div class="column">
     <h2>Will you join us?</h2>
     <p>Please reply by <span id="by"></span>.</p>
@@ -139,8 +133,13 @@ button:disabled{opacity:.6}
       <button>Send reply</button>
       <p class="msg" id="rsvpMsg" role="status"></p>
     </form>
-    <div id="plan" hidden></div>
   </div></section>
+
+  <section class="card" id="day" hidden>
+    <svg class="divider" viewBox="0 0 240 40" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#sprig"/></svg>
+    <h2>The day</h2>
+    <div class="events" id="events"></div>
+  </section>
 
   <section class="card dark" id="share" hidden><div class="column">
     <h2>Share your photos</h2>
@@ -217,7 +216,11 @@ $('gateForm').onsubmit = async ev => {
       const box = el('div', c.name, $('contact'));
       el('a', c.phone, box).href = 'tel:' + c.phone.replace(/\s/g, '');
     }
-    if (out.guest) { store.set(token); $('share').hidden = false; }
+    if (out.guest) {
+      store.set(token); $('day').hidden = false; $('share').hidden = false;
+      $('rsvp').elements.name.value = out.guest.name;
+      $('rsvpMsg').textContent = 'You have accepted. All the details are below.';
+    }
     $('gate').hidden = true; $('invite').hidden = false;
   } catch (e) { $('gateMsg').textContent = friendly(e); btn.disabled = false; }
 };
@@ -236,11 +239,11 @@ $('rsvp').onsubmit = async ev => {
   btn.disabled = true; msg.textContent = 'Sending...';
   try {
     const out = await call({ action: 'rsvp', attending, email: f.elements.email.value, name: f.elements.name.value, adults: f.elements.adults.value, children: f.elements.children.value, dietary: f.elements.dietary.value });
-    msg.textContent = attending === 'yes' ? 'Thank you, see you there.' : 'Thank you for letting us know.';
-    token = out.token || ''; store.set(token); $('share').hidden = !token;
-    const plan = $('plan'); plan.replaceChildren(); plan.hidden = attending !== 'yes';
-    el('h2', 'Your plan for ' + details.date, plan);
-    for (const e of details.events) el('p', e.time + ': ' + e.title + ' at ' + e.venue, plan);
+    msg.textContent = attending === 'yes'
+      ? 'Thank you, see you there. All the details are below.'
+      : "We are so sorry you can't make it. We hope to celebrate together another time soon. Thank you for letting us know.";
+    token = out.token || ''; store.set(token);
+    $('day').hidden = !token; $('share').hidden = !token;
   } catch (e) { msg.textContent = friendly(e); }
   btn.disabled = false;
 };
