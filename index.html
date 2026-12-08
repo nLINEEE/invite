@@ -125,9 +125,10 @@ button:disabled{opacity:.6}
       </div>
       <div id="extra" hidden>
         <div class="row">
-          <label>Adults<input name="adults" type="number" min="0" max="10" value="1"></label>
+          <label>Adults<input name="adults" type="number" min="1" max="10" value="1"></label>
           <label>Children<input name="children" type="number" min="0" max="10" value="0"></label>
         </div>
+        <div id="names"></div>
         <label>Dietary needs<textarea name="dietary" rows="1" maxlength="300"></textarea></label>
       </div>
       <button>Send reply</button>
@@ -225,11 +226,36 @@ $('gateForm').onsubmit = async ev => {
   } catch (e) { $('gateMsg').textContent = friendly(e); btn.disabled = false; }
 };
 
+function guestFields() {
+  const f = $('rsvp').elements, box = $('names');
+  const typed = {};
+  box.querySelectorAll('input[data-key]').forEach(i => typed[i.dataset.key] = i.value);
+  box.dataset.typed = JSON.stringify(Object.assign(JSON.parse(box.dataset.typed || '{}'), typed));
+  const saved = JSON.parse(box.dataset.typed);
+  box.replaceChildren();
+  const add = (text, key, value) => {
+    const input = document.createElement('input');
+    input.maxLength = 60;
+    if (key) { input.dataset.key = key; input.value = saved[key] || ''; input.required = attending === 'yes'; }
+    else { input.value = value; input.readOnly = true; input.id = 'self'; }
+    el('label', text, box).appendChild(input);
+  };
+  const clamp = v => Math.max(0, Math.min(10, parseInt(v, 10) || 0));
+  add('Adult 1 (you)', '', f.name.value);
+  for (let i = 2; i <= clamp(f.adults.value); i++) add('Adult ' + i + ' name', 'adult' + i);
+  for (let i = 1; i <= clamp(f.children.value); i++) add('Child ' + i + ' name', 'child' + i);
+}
+['adults', 'children'].forEach(n => $('rsvp').elements[n].addEventListener('input', guestFields));
+$('rsvp').elements.name.addEventListener('input', e => { if ($('self')) $('self').value = e.target.value; });
+const typedNames = prefix => [...$('names').querySelectorAll('input[data-key^=' + prefix + ']')].map(i => i.value);
+
 document.querySelectorAll('.choice button').forEach(b => b.onclick = () => {
   attending = b.dataset.v;
   document.querySelectorAll('.choice button').forEach(o => o.setAttribute('aria-pressed', o === b));
   $('extra').hidden = attending !== 'yes';
   $('rsvp').elements.email.required = attending === 'yes';
+  $('rsvp').elements.adults.required = attending === 'yes';
+  guestFields();
 });
 
 $('rsvp').onsubmit = async ev => {
@@ -238,7 +264,7 @@ $('rsvp').onsubmit = async ev => {
   if (!attending) { msg.textContent = 'Please choose Yes or No.'; return; }
   btn.disabled = true; msg.textContent = 'Sending...';
   try {
-    const out = await call({ action: 'rsvp', attending, email: f.elements.email.value, name: f.elements.name.value, adults: f.elements.adults.value, children: f.elements.children.value, dietary: f.elements.dietary.value });
+    const out = await call({ action: 'rsvp', attending, email: f.elements.email.value, name: f.elements.name.value, adults: f.elements.adults.value, children: f.elements.children.value, dietary: f.elements.dietary.value, adultNames: typedNames('adult'), childNames: typedNames('child') });
     msg.textContent = attending === 'yes'
       ? 'Thank you, see you there. All the details are below.'
       : "We are so sorry you can't make it. We hope to celebrate together another time soon. Thank you for letting us know.";
