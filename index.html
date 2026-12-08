@@ -70,6 +70,10 @@ button:disabled{opacity:.6}
 .contacts a{display:block;color:var(--goldlight);white-space:nowrap}
 #invite{animation:rise .9s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.welcome{padding-block:130px}
+.welcome>.corner{width:120px}
+.change{text-align:center;margin:0 0 14px}
+.change button{width:auto;margin:0;padding:10px 24px;background:transparent;border-color:var(--goldlight);color:var(--goldlight);font-size:.88rem}
 @media (min-width:780px){
   main{padding:24px}
   .card{margin-bottom:24px;padding:76px 60px}
@@ -103,6 +107,7 @@ button:disabled{opacity:.6}
 </section>
 
 <div id="invite" hidden>
+<div id="viewInvite">
   <header class="card dark hero">
     <svg class="corner tl" viewBox="0 0 160 145" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#spray"/></svg><svg class="corner br" viewBox="0 0 160 145" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#spray"/></svg>
     <div class="frame" id="frame" hidden><img id="photo" alt="The couple"></div>
@@ -134,22 +139,36 @@ button:disabled{opacity:.6}
       <p class="msg" id="rsvpMsg" role="status"></p>
     </form>
   </div></section>
+</div>
 
-  <section class="card" id="day" hidden>
+<div id="viewThanks" hidden>
+  <section class="card dark welcome">
+    <svg class="corner tl" viewBox="0 0 160 145" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#spray"/></svg><svg class="corner br" viewBox="0 0 160 145" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#spray"/></svg>
+    <h2>Thank you very much</h2>
+    <p class="intro" id="excited"></p>
+    <div class="date" id="date2"></div>
+  </section>
+
+  <section class="card">
     <svg class="divider" viewBox="0 0 240 40" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><use href="#sprig"/></svg>
     <h2>The day</h2>
     <div class="events" id="events"></div>
   </section>
 
-  <section class="card dark" id="share" hidden><div class="column">
+  <p class="change"><button type="button" id="change">Change my reply</button></p>
+</div>
+
+<div id="viewUpload" hidden>
+  <section class="card dark"><div class="column">
     <h2>Share your photos</h2>
-    <p>Photos and videos go privately to us. Up to 30 MB per file.</p>
+    <p>Thank you for celebrating with us. Photos and videos go privately to us, up to 30 MB per file.</p>
     <form id="upload">
       <label>Choose files<input name="files" type="file" accept="image/*,video/*" multiple required></label>
       <button>Upload</button>
       <p class="msg" id="upMsg" role="status"></p>
     </form>
   </div></section>
+</div>
 
   <footer class="card dark">
     <h2>Questions?</h2>
@@ -166,7 +185,8 @@ const store = {
   get() { try { return localStorage.getItem('guest') || ''; } catch (e) { return ''; } },
   set(v) { try { v ? localStorage.setItem('guest', v) : localStorage.removeItem('guest'); } catch (e) {} }
 };
-let token = (location.hash.match(/^#g=([\w-]+)$/) || [])[1] || store.get();
+const link = location.hash.match(/^#([gu])=([\w-]+)$/) || [];
+let token = link[2] || store.get();
 
 async function call(body) {
   const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ passcode, ...body }) });
@@ -183,6 +203,16 @@ function el(tag, text, parent) {
   return node;
 }
 
+function show(view) {
+  for (const id of ['viewInvite', 'viewThanks', 'viewUpload']) $(id).hidden = id !== view;
+  window.scrollTo(0, 0);
+}
+function thank(name) {
+  $('excited').textContent = 'We are very excited to see you, ' + name + '.';
+  show('viewThanks');
+}
+$('change').onclick = () => { $('rsvpMsg').textContent = ''; show('viewInvite'); };
+
 $('gateForm').onsubmit = async ev => {
   ev.preventDefault();
   const btn = ev.target.querySelector('button');
@@ -197,9 +227,11 @@ $('gateForm').onsubmit = async ev => {
     el('span', details.couple[1], $('couple'));
     const [weekday, rest] = details.date.split(', ');
     const [day, month, year] = rest.split(' ');
-    el('span', weekday, $('date'));
-    el('b', day, $('date'));
-    el('span', month + ' ' + year, $('date'));
+    for (const id of ['date', 'date2']) {
+      el('span', weekday, $(id));
+      el('b', day, $(id));
+      el('span', month + ' ' + year, $(id));
+    }
     $('by').textContent = details.rsvpBy;
     for (const e of details.events) {
       const box = el('div', '', $('events')); box.className = 'event';
@@ -216,12 +248,12 @@ $('gateForm').onsubmit = async ev => {
       const box = el('div', c.name, $('contact'));
       el('a', c.phone, box).href = 'tel:' + c.phone.replace(/\s/g, '');
     }
-    if (out.guest) {
-      store.set(token); $('day').hidden = false; $('share').hidden = false;
-      $('rsvp').elements.name.value = out.guest.name;
-      $('rsvpMsg').textContent = 'You have accepted. All the details are below.';
-    }
     $('gate').hidden = true; $('invite').hidden = false;
+    if (out.guest) {
+      store.set(token);
+      $('rsvp').elements.name.value = out.guest.name;
+      if (link[1] === 'u') show('viewUpload'); else thank(out.guest.name);
+    }
   } catch (e) { $('gateMsg').textContent = friendly(e); btn.disabled = false; }
 };
 
@@ -264,11 +296,9 @@ $('rsvp').onsubmit = async ev => {
   btn.disabled = true; msg.textContent = 'Sending...';
   try {
     const out = await call({ action: 'rsvp', attending, email: f.elements.email.value, name: f.elements.name.value, adults: f.elements.adults.value, children: f.elements.children.value, adultNames: typedNames('adult'), childNames: typedNames('child') });
-    msg.textContent = attending === 'yes'
-      ? 'Thank you, see you there. All the details are below.'
-      : "We are so sorry you can't make it. We hope to celebrate together another time soon. Thank you for letting us know.";
     token = out.token || ''; store.set(token);
-    $('day').hidden = !token; $('share').hidden = !token;
+    if (token) { msg.textContent = ''; thank(f.elements.name.value.trim()); }
+    else msg.textContent = "We are so sorry you can't make it. We hope to celebrate together another time soon. Thank you for letting us know.";
   } catch (e) { msg.textContent = friendly(e); }
   btn.disabled = false;
 };
