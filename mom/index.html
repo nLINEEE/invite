@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A present for Mom</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#c4203a;--deep:#7d0c22;--box:#ffd3da;--shade:#f3a9b7;--rib:#e8a91c;--ribd:#b97c08;--ink:#fff8ec}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{height:100%}
+body{margin:0;min-height:100%;background:radial-gradient(circle,#ffffff30 0 2px,#0000 3px) 0 0/97px 113px,radial-gradient(circle,#ffffff20 0 3px,#0000 4px) 40px 60px/151px 173px,radial-gradient(circle at 50% 40%,var(--bg),var(--deep));color:var(--ink);font:600 18px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;display:flex}
+main{width:100%;max-width:560px;margin:auto;padding:24px 18px 36px;text-align:center}
+h1{font:400 clamp(32px,9vw,46px)/1.08 "Lilita One",Nunito,sans-serif;margin:0 0 10px;text-wrap:balance}
+h1:focus{outline:0}p{margin:0 0 16px;text-wrap:balance}
+button,.go{font:800 18px/1.25 Nunito,system-ui,sans-serif;color:#2a1410;background:#fff8ec;border:0;border-radius:14px;min-height:56px;padding:14px 18px;cursor:pointer;text-decoration:none}
+:focus-visible{outline:4px solid #ffd75e;outline-offset:3px}
+.answers{display:grid;gap:10px}
+#say{min-height:3em;margin:14px 0 0;font-weight:800}
+.box{display:block;width:min(78vw,300px);margin:0 auto 14px;overflow:visible}
+.shake{animation:sh .45s}@keyframes sh{25%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
+#code{display:block;position:relative;margin:14px auto -34px;width:min(56vw,212px);padding:12px 12px 46px;border-radius:14px;animation:up .8s cubic-bezier(.2,1.3,.4,1)}
+#code svg{display:block;width:100%;height:auto}
+@keyframes up{from{transform:translateY(170px)}}
+#s2 .box{position:relative;pointer-events:none}
+#s3 img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 14px 34px #0007;margin:18px 0;animation:pop .6s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.go{display:block;margin:0 0 14px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main>
+<section id="s1">
+<svg class="box" id="gift" viewBox="0 0 300 250" role="img" aria-label="A wrapped Christmas present">
+<ellipse cx="150" cy="238" rx="140" ry="12" fill="#0004"/>
+<path d="M35 104h230v132H35z" fill="var(--box)"/><path d="M205 104h60v132h-60z" fill="var(--shade)"/><path d="M35 104h230v12H35z" fill="#0002"/>
+<path d="M130 104h40v132h-40z" fill="var(--rib)"/><path d="M158 104h12v132h-12z" fill="var(--ribd)"/>
+<rect x="22" y="70" width="256" height="38" rx="6" fill="var(--box)"/><path d="M205 70h67a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6h-67z" fill="var(--shade)"/><path d="M130 70h40v38h-40z" fill="var(--rib)"/>
+<path d="M150 66C120 10 62 4 60 38c-1 28 50 32 90 28z" fill="var(--rib)"/><path d="M150 66c30-56 88-62 90-28 1 28-50 32-90 28z" fill="var(--rib)"/>
+<path d="M144 60C122 28 82 20 80 38c0 16 34 22 64 22zM156 60c22-32 62-40 64-22 0 16-34 22-64 22z" fill="var(--ribd)"/>
+<rect x="134" y="48" width="32" height="28" rx="9" fill="var(--rib)"/>
+<path d="M22 72q18-12 40-4t44-2q14 0 22 6v4q-14 6-26 2-10 10-22 0-14 12-28 0-16 6-30-2z" fill="#fff"/>
+</svg>
+<h1 tabindex="-1">Mom, solve this to open your present</h1>
+<p>What gets wetter the more it dries?</p>
+<div class="answers"><button data-say="Good guess, but Dad would have to do the dishes first.">Dad doing the dishes</button><button data-ok="1">A towel</button><button data-say="Irish weather has never dried anything. Try again.">Irish weather</button></div>
+<p id="say" role="status">No pressure. It is a very stupid riddle.</p>
+</section>
+<section id="s2" hidden>
+<h1 tabindex="-1">Genius!</h1><p>It is a towel. Remember that, you will need one. Now tap the code.</p>
+<button id="code" aria-label="Open your present"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path class="qrline" stroke="#2a1410" d="M2 2.5h7m2 0h1m1 0h2m1 0h1m1 0h1m1 0h3m2 0h1m2 0h7m-33 1h1m5 0h1m1 0h1m1 0h1m2 0h6m2 0h4m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m1 0h2m4 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h5m1 0h1m1 0h1m1 0h1m6 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m4 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-22 1h1m2 0h2m1 0h1m1 0h1m2 0h3m-24 1h3m1 0h2m2 0h1m1 0h1m1 0h1m1 0h3m2 0h2m1 0h1m6 0h2m-32 1h1m1 0h2m1 0h1m3 0h1m1 0h3m2 0h1m1 0h4m1 0h1m2 0h2m1 0h2m1 0h1m-32 1h1m1 0h1m2 0h4m2 0h6m2 0h2m1 0h1m1 0h5m2 0h1m-32 1h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m3 0h3m1 0h1m1 0h1m2 0h1m-33 1h1m2 0h4m4 0h3m2 0h1m1 0h2m2 0h4m2 0h2m1 0h2m-33 1h1m2 0h3m1 0h3m2 0h3m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m2 0h2m-32 1h1m2 0h2m1 0h1m4 0h2m4 0h1m1 0h2m3 0h1m1 0h5m-30 1h3m7 0h3m6 0h4m1 0h6m-31 1h2m3 0h4m2 0h1m2 0h1m2 0h1m2 0h2m3 0h2m1 0h3m-27 1h1m2 0h2m2 0h1m3 0h2m3 0h1m1 0h5m1 0h2m1 0h2m-33 1h1m3 0h1m1 0h1m1 0h1m2 0h3m1 0h2m4 0h1m3 0h1m1 0h2m1 0h2m-32 1h6m1 0h1m3 0h1m2 0h2m1 0h1m5 0h1m1 0h2m1 0h1m2 0h2m-32 1h2m2 0h2m1 0h1m7 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h4m-33 1h1m1 0h1m2 0h1m1 0h4m1 0h2m2 0h1m2 0h2m1 0h2m2 0h1m5 0h1m-27 1h3m2 0h6m1 0h1m2 0h5m2 0h1m2 0h2m-32 1h1m1 0h2m3 0h5m2 0h3m4 0h1m1 0h6m-30 1h1m4 0h2m1 0h2m1 0h3m3 0h2m1 0h1m1 0h7m2 0h2m-25 1h1m1 0h1m2 0h4m1 0h2m3 0h2m3 0h2m-30 1h7m3 0h2m1 0h1m2 0h2m1 0h6m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h3m4 0h1m1 0h2m2 0h1m1 0h2m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m4 0h6m1 0h2m1 0h8m1 0h2m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m1 0h1m1 0h1m4 0h1m1 0h4m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m-28 1h1m5 0h1m1 0h2m5 0h2m1 0h1m3 0h4m1 0h2m3 0h1m-33 1h7m3 0h1m3 0h2m3 0h1m1 0h1m1 0h1m2 0h1m1 0h3"/></svg>
+</button>
+<svg class="box" viewBox="0 100 300 150" aria-hidden="true">
+<ellipse cx="150" cy="238" rx="140" ry="12" fill="#0004"/><path d="M35 104h230v132H35z" fill="var(--box)"/><path d="M205 104h60v132h-60z" fill="var(--shade)"/><path d="M35 104h230v10H35z" fill="#0003"/><path d="M130 104h40v132h-40z" fill="var(--rib)"/><path d="M158 104h12v132h-12z" fill="var(--ribd)"/></svg>
+</section>
+<section id="s3" hidden>
+<h1 tabindex="-1">You are going dancing!</h1><p>6 Zumba classes, just for you.</p>
+<img src="voucher.jpg" alt="Zumba gift voucher: 6 Zumba classes for Vaida Varnagiene. Valid for 2 months. Monday and Wednesday, 8:00 PM, Rua Red, Tallaght. Booking classes: Justyna, 086 227 9193.">
+<a class="go" href="tel:+353862279193">Book with Justyna: 086 227 9193</a>
+<p>Take a screenshot so you always have it with you.</p>
+<p>Merry Christmas! Love, Gustas</p>
+</section>
+</main><script>
+{
+const $=i=>document.getElementById(i);
+const show=(n,focus)=>{for(const i of [1,2,3])$('s'+i).hidden=i!==n;scrollTo(0,0);if(focus)$('s'+n).querySelector('h1').focus({preventScroll:true})};
+document.querySelectorAll('.answers button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.ok){show(2,true);return}
+  $('say').textContent=b.dataset.say;
+  const g=$('gift');g.classList.remove('shake');g.getBoundingClientRect();g.classList.add('shake');
+});
+$('code').onclick=()=>show(3,true);
+// scanning the code inside the present lands straight on the voucher
+const route=()=>{if(location.hash==='#present')show(3)};
+addEventListener('hashchange',route);route();
+}
+</script></body></html>
