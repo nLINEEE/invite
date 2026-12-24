@@ -16,6 +16,8 @@ button,.go{font:800 18px/1.25 Nunito,system-ui,sans-serif;color:#2a1410;backgrou
 .answers{display:grid;gap:10px}
 #say{min-height:3em;margin:14px 0 0;font-weight:800}
 .box{display:block;width:min(78vw,300px);margin:0 auto 14px;overflow:visible}
+#start,#next{width:100%;background:#ffd75e}#quiz h1{font-size:clamp(26px,7.4vw,38px);margin-bottom:16px}#step{margin:0 0 6px}#answers button:disabled{opacity:.45;text-decoration:line-through;cursor:default}#answers .right:disabled{opacity:1;text-decoration:none;background:#ffd75e}#next{margin-top:2px}
+.lock>g{transition:transform .8s cubic-bezier(.5,0,.9,.6),opacity .8s}.lock.off>g{transform:translateY(90px) rotate(50deg);opacity:0}
 .shake{animation:sh .45s}@keyframes sh{25%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
 #code{display:block;position:relative;margin:14px auto -34px;width:min(56vw,212px);padding:12px 12px 46px;border-radius:14px;animation:up .8s cubic-bezier(.2,1.3,.4,1)}
 #code svg{display:block;width:100%;height:auto}
@@ -24,7 +26,7 @@ button,.go{font:800 18px/1.25 Nunito,system-ui,sans-serif;color:#2a1410;backgrou
 #s3 img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 14px 34px #0007;margin:18px 0;animation:pop .6s cubic-bezier(.2,1.3,.4,1)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 .go{display:block;margin:0 0 14px;overflow-wrap:anywhere}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <section id="s1">
 <svg class="box" id="gift" viewBox="0 0 300 250" role="img" aria-label="A wrapped Christmas present">
@@ -36,11 +38,16 @@ button,.go{font:800 18px/1.25 Nunito,system-ui,sans-serif;color:#2a1410;backgrou
 <path d="M144 60C122 28 82 20 80 38c0 16 34 22 64 22zM156 60c22-32 62-40 64-22 0 16-34 22-64 22z" fill="var(--ribd)"/>
 <rect x="134" y="48" width="32" height="28" rx="9" fill="var(--rib)"/>
 <path d="M22 72q18-12 40-4t44-2q14 0 22 6v4q-14 6-26 2-10 10-22 0-14 12-28 0-16 6-30-2z" fill="#fff"/>
+<g class="lock" transform="translate(76 172)"><g><path d="M-10 -2v-9a10 10 0 0 1 20 0v9" fill="none" stroke="#e9edf0" stroke-width="6"/><rect x="-18" y="-4" width="36" height="30" rx="6" fill="#39424a"/><path d="M4 -4h8a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H4z" fill="#262d33"/><circle cy="8" r="4.5" fill="#ffd75e"/><path d="M-2 9h4l1.500 9h-7z" fill="#ffd75e"/></g></g><g class="lock" transform="translate(150 172)"><g><path d="M-10 -2v-9a10 10 0 0 1 20 0v9" fill="none" stroke="#e9edf0" stroke-width="6"/><rect x="-18" y="-4" width="36" height="30" rx="6" fill="#39424a"/><path d="M4 -4h8a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H4z" fill="#262d33"/><circle cy="8" r="4.5" fill="#ffd75e"/><path d="M-2 9h4l1.500 9h-7z" fill="#ffd75e"/></g></g><g class="lock" transform="translate(224 172)"><g><path d="M-10 -2v-9a10 10 0 0 1 20 0v9" fill="none" stroke="#e9edf0" stroke-width="6"/><rect x="-18" y="-4" width="36" height="30" rx="6" fill="#39424a"/><path d="M4 -4h8a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H4z" fill="#262d33"/><circle cy="8" r="4.5" fill="#ffd75e"/><path d="M-2 9h4l1.500 9h-7z" fill="#ffd75e"/></g></g>
 </svg>
-<h1 tabindex="-1">Dad, solve this to open your present</h1>
-<p>I have two hands but I cannot punch. What am I?</p>
-<div class="answers"><button data-say="Please do not say that to Mike Tyson. Try again.">Mike Tyson</button><button data-say="Fair, but no. Try again.">You after Christmas dinner</button><button data-ok="1">A clock</button></div>
-<p id="say" role="status">No pressure. It is a very stupid riddle.</p>
+<div id="intro"><h1 tabindex="-1">Dad, to earn your gift you must complete this quest</h1>
+<p>3 silly questions. 3 locks to open. Then the present is yours.</p>
+<button id="start">Start the quest</button></div>
+<div id="quiz" hidden><p id="step"></p>
+<h1 tabindex="-1" id="q"></h1>
+<div class="answers" id="answers"></div>
+<p id="say" role="status"></p>
+<button id="next" hidden>Next question</button></div>
 </section>
 <section id="s2" hidden>
 <h1 tabindex="-1">Genius!</h1><p>It is a clock. You, however, are about to learn to punch. Now tap the code.</p>
@@ -60,11 +67,90 @@ button,.go{font:800 18px/1.25 Nunito,system-ui,sans-serif;color:#2a1410;backgrou
 {
 const $=i=>document.getElementById(i);
 const show=(n,focus)=>{for(const i of [1,2,3])$('s'+i).hidden=i!==n;scrollTo(0,0);if(focus)$('s'+n).querySelector('h1').focus({preventScroll:true})};
-document.querySelectorAll('.answers button').forEach(b=>b.onclick=()=>{
-  if(b.dataset.ok){show(2,true);return}
-  $('say').textContent=b.dataset.say;
-  const g=$('gift');g.classList.remove('shake');g.getBoundingClientRect();g.classList.add('shake');
-});
+const quest=[
+ {
+  "q": "Who is the strongest man in the family?",
+  "a": [
+   [
+    "Gustas",
+    "Gustas made this quiz, and even he says no. Try again.",
+    0
+   ],
+   [
+    "You, obviously",
+    "Correct! There was never any doubt. One lock down.",
+    1
+   ],
+   [
+    "Whoever opens the pickle jar",
+    "That is Mom. Try again.",
+    0
+   ]
+  ]
+ },
+ {
+  "q": "Which holiday sounds the most dangerous?",
+  "a": [
+   [
+    "Pancake Tuesday",
+    "Only for the ceiling. Try again.",
+    0
+   ],
+   [
+    "Easter",
+    "Only for the chocolate. Try again.",
+    0
+   ],
+   [
+    "Boxing Day",
+    "Correct! Keep your hands up. Two locks down.",
+    1
+   ]
+  ]
+ },
+ {
+  "q": "I have two hands but I cannot punch. What am I?",
+  "a": [
+   [
+    "A clock",
+    "Correct! Quest complete. All the locks are open.",
+    1
+   ],
+   [
+    "Mike Tyson",
+    "Please do not say that to Mike Tyson. Try again.",
+    0
+   ],
+   [
+    "You after Christmas dinner",
+    "Fair, but no. Try again.",
+    0
+   ]
+  ]
+ }
+];
+let at=0;
+const ask=()=>{
+  const c=quest[at];
+  $('step').textContent=`Question ${at+1} of ${quest.length}`;
+  $('q').textContent=c.q;$('say').textContent='';$('next').hidden=true;
+  $('answers').replaceChildren(...c.a.map(([text,reply,ok])=>{
+    const b=document.createElement('button');b.textContent=text;
+    if(ok)b.dataset.ok=1;
+    b.onclick=()=>{
+      $('say').textContent=reply;
+      if(!ok){b.disabled=true;const g=$('gift');g.classList.remove('shake');g.getBoundingClientRect();g.classList.add('shake');return}
+      b.className='right';for(const x of $('answers').children)x.disabled=true;
+      document.querySelectorAll('.lock')[at].classList.add('off');
+      $('next').textContent=at+1<quest.length?'Next question':'Open the present';
+      $('next').hidden=false;$('next').focus({preventScroll:true});
+      $('next').scrollIntoView({block:'nearest'});
+    };
+    return b;
+  }));
+};
+$('start').onclick=()=>{$('intro').hidden=true;$('quiz').hidden=false;ask();$('q').focus({preventScroll:true})};
+$('next').onclick=()=>{at++;if(at<quest.length){ask();scrollTo(0,0);$('q').focus({preventScroll:true})}else show(2,true)};
 $('code').onclick=()=>show(3,true);
 // scanning the code inside the present lands straight on the voucher
 const route=()=>{if(location.hash==='#present')show(3)};
